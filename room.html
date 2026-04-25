@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BoxRoom</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="room-page">
+
+  <div class="hud">
+    <div class="hud-left">
+      <div class="logo-small">
+        <div class="logo-box-sm"></div>
+        <span>BOXROOM</span>
+      </div>
+      <span id="playerCount" class="player-count">1 online</span>
+    </div>
+    <div class="hud-right">
+      <span id="selfName" class="self-name"></span>
+      <a href="index.html" class="leave-btn">leave</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- Game canvas area -->
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas"></canvas>
+      <div class="canvas-border-label">[ the room ]</div>
+    </div>
+
+    <!-- Chat panel -->
+    <div class="chat-panel">
+      <div class="chat-header">CHAT</div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input-row">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="say something..."
+          maxlength="200"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="sendBtn">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-hint">
+    move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+    &nbsp;·&nbsp; click chat or press <kbd>Enter</kbd> to type
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

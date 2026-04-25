@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BoxRoom — Enter</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="join-page">
+  <div class="join-wrapper">
+    <div class="join-card">
+      <div class="logo">
+        <div class="logo-box"></div>
+        <span>BOXROOM</span>
+      </div>
+      <p class="tagline">pick a name. find your box. hang out.</p>
+      <div class="input-row">
+        <input
+          type="text"
+          id="nameInput"
+          placeholder="your name..."
+          maxlength="20"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="joinBtn">→</button>
+      </div>
+      <p class="hint">WASD or arrow keys to move &nbsp;·&nbsp; Enter to chat</p>
+    </div>
+  </div>
+  <script>
+    const input = document.getElementById("nameInput");
+    const btn = document.getElementById("joinBtn");
+
+    function go() {
+      const name = input.value.trim();
+      if (!name) { input.focus(); return; }
+      sessionStorage.setItem("boxroom_name", name);
+      window.location.href = "room.html";
+    }
+
+    btn.addEventListener("click", go);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    input.focus();
+  </script>
+</body>
+</html>
